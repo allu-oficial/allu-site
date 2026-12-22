@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALLÚ — Tecnologia ao seu alcance</title>
+<meta name="description" content="ALLÚ: assine iPhone, iPad, MacBook e consoles por mensalidade, sem burocracia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ink:'#09090b',lime:'#a3e635'},fontFamily:{display:['Montserrat','sans-serif'],sans:['Poppins','sans-serif']},boxShadow:{soft:'0 10px 30px -12px rgba(0,0,0,.18)',lift:'0 24px 60px -20px rgba(0,0,0,.35)'}}}};
+</script>
+<style>
+html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased}
+.scroll-x::-webkit-scrollbar{display:none}.scroll-x{scrollbar-width:none}
+.phone-u{display:inline-block;width:.5em;height:.86em;border:.075em solid currentColor;border-radius:.14em;position:relative;vertical-align:-.02em;margin:0 .02em}
+.phone-u::before{content:"";position:absolute;top:.09em;left:50%;transform:translateX(-50%);width:.16em;height:.05em;border-radius:99px;background:#a3e635}
+.phone-u::after{content:"";position:absolute;bottom:.08em;left:50%;transform:translateX(-50%);width:.1em;height:.1em;border-radius:50%;background:#a3e635}
+.modal-open{overflow:hidden}
+</style>
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+<header class="fixed inset-x-0 top-0 z-40 border-b border-black/5 bg-white/90 backdrop-blur-md">
+<nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:px-8">
+<a href="#inicio" class="font-display text-2xl font-extrabold tracking-tight" aria-label="ALLÚ início">all<span class="phone-u" aria-hidden="true"></span><span class="text-lime-600">.</span></a>
+<div class="hidden items-center gap-8 text-sm font-medium text-zinc-600 md:flex">
+<a href="#catalogo" class="hover:text-ink">Catálogo</a><a href="#como-funciona" class="hover:text-ink">Como funciona</a><a href="#faq" class="hover:text-ink">Dúvidas</a>
+</div>
+<div class="flex items-center gap-2">
+<button type="button" data-open-admin class="hidden rounded-full border border-zinc-300 px-4 py-2 text-sm font-semibold hover:border-ink sm:inline-flex">Painel Admin</button>
+<a href="#contato" class="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-800">Fale conosco</a>
+</div></nav>
+<div class="scroll-x flex gap-2 overflow-x-auto border-t border-black/5 px-5 py-2 md:hidden">
+<a href="#catalogo" class="shrink-0 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-semibold">Catálogo</a>
+<a href="#como-funciona" class="shrink-0 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-semibold">Como funciona</a>
+<a href="#faq" class="shrink-0 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-semibold">Dúvidas</a>
+<button type="button" data-open-admin class="shrink-0 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-semibold">Painel Admin</button>
+</div>
+</header>
+
+<main>
+<section id="inicio" class="relative overflow-hidden bg-ink pt-[7.5rem] text-white md:pt-36">
+<div class="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-lime/20 blur-3xl"></div>
+<div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 sm:px-8 lg:grid-cols-12 lg:pb-28">
+<div class="lg:col-span-6">
+<p class="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[.18em] text-lime"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span>Tecnologia ao seu alcance</p>
+<h1 class="mt-6 font-display text-[2.75rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">O eletrônico que você quer, <span class="text-lime">todo mês.</span></h1>
+<p class="mt-6 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">Assine iPhone, iPad, MacBook ou console por mensalidade. Escolha, assine e receba, sem burocracia, sem fila e sem compromisso de compra.</p>
+<div class="mt-9 flex flex-col gap-3 sm:flex-row">
+<a href="#catalogo" class="inline-flex items-center justify-center rounded-full bg-lime px-7 py-4 text-sm font-bold text-ink shadow-lg shadow-lime/20 hover:brightness-95">Ver catálogo</a>
+<a href="#como-funciona" class="inline-flex items-center justify-center rounded-full border border-white/20 px-7 py-4 text-sm font-semibold hover:border-white/50">Como funciona</a>
+</div>
+<dl class="mt-12 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-8">
+<div><dt class="text-xs uppercase tracking-wider text-zinc-400">Desconto mensal</dt><dd class="mt-1 font-display text-2xl font-bold">5%</dd></div>
+<div><dt class="text-xs uppercase tracking-wider text-zinc-400">Plano anual</dt><dd class="mt-1 font-display text-2xl font-bold">15%</dd></div>
+<div><dt class="text-xs uppercase tracking-wider text-zinc-400">Modelos</dt><dd class="mt-1 font-display text-2xl font-bold">10</dd></div>
+</dl></div>
+<div class="lg:col-span-6">
+<article class="group relative mx-auto max-w-md overflow-hidden rounded-[2rem] bg-gradient-to-b from-zinc-800 to-zinc-900 p-6 shadow-lift ring-1 ring-white/10 sm:p-8">
+<div class="flex items-center justify-between"><span class="rounded-full bg-lime px-3 py-1 text-xs font-bold text-ink">Destaque</span><span class="text-xs font-medium text-zinc-400">Assinatura mensal</span></div>
+<div class="relative mt-6 flex aspect-square items-center justify-center overflow-hidden rounded-3xl bg-zinc-800">
+<img src="https://images.unsplash.com/photo-1592750475338-74cb14b21085?auto=format&fit=crop&w=1200&q=80" alt="iPhone" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()">
+</div>
+<div class="mt-4 flex items-end justify-between gap-4">
+<div><h2 class="font-display text-2xl font-bold">iPhone Duo</h2><p class="text-sm text-zinc-400">A partir de <span class="font-semibold text-lime" data-hero-price>R$ 0</span>/mês</p></div>
+<button type="button" data-open-product="1" class="rounded-full bg-white px-5 py-3 text-sm font-bold text-ink hover:bg-zinc-200">Ver detalhes</button>
+</div></article></div>
+</div></section>
+
+<section id="como-funciona" class="bg-white py-20 sm:py-28"><div class="mx-auto max-w-7xl px-5 sm:px-8">
+<div class="max-w-2xl"><p class="text-sm font-semibold uppercase tracking-[.18em] text-zinc-500">Como funciona</p>
+<h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Três passos. Nada de burocracia.</h2></div>
+<ol class="mt-12 grid gap-5 md:grid-cols-3">
+<li class="rounded-3xl bg-zinc-50 p-7 shadow-soft"><span class="font-display text-4xl font-extrabold text-lime-600">01</span><h3 class="mt-6 font-display text-xl font-bold">Escolha o aparelho</h3><p class="mt-2 text-sm leading-relaxed text-zinc-600">Navegue pelo catálogo e veja as especificações de cada modelo.</p></li>
+<li class="rounded-3xl bg-zinc-50 p-7 shadow-soft"><span class="font-display text-4xl font-extrabold text-lime-600">02</span><h3 class="mt-6 font-display text-xl font-bold">Defina o plano</h3><p class="mt-2 text-sm leading-relaxed text-zinc-600">Mensal com 5% OFF ou anual com 15% OFF. Você vê o valor na hora.</p></li>
+<li class="rounded-3xl bg-ink p-7 text-white shadow-soft"><span class="font-display text-4xl font-extrabold text-lime">03</span><h3 class="mt-6 font-display text-xl font-bold">Finalize pelo WhatsApp</h3><p class="mt-2 text-sm leading-relaxed text-zinc-300">Envie seus dados e nossa equipe confirma a entrega com você.</p></li>
+</ol></div></section>
+
+<section id="catalogo" class="bg-zinc-50 py-20 sm:py-28"><div class="mx-auto max-w-7xl px-5 sm:px-8">
+<div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+<div class="max-w-xl"><p class="text-sm font-semibold uppercase tracking-[.18em] text-zinc-500">Catálogo</p>
+<h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Escolha o seu próximo aparelho.</h2></div>
+<div id="filters" class="scroll-x -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0" role="tablist" aria-label="Filtrar por categoria"></div>
+</div>
+<p id="catalog-count" class="mt-8 text-sm text-zinc-500"></p>
+<div id="catalog" class="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5"></div>
+</div></section>
+
+<section id="faq" class="bg-white py-20 sm:py-28"><div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+<div class="lg:col-span-4"><p class="text-sm font-semibold uppercase tracking-[.18em] text-zinc-500">Dúvidas</p>
+<h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Perguntas frequentes</h2>
+<p class="mt-4 text-zinc-600">Ainda com dúvidas? Chame a gente no WhatsApp.</p></div>
+<div class="space-y-3 lg:col-span-8">
+<details class="group rounded-2xl border border-zinc-200 p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Como funciona a assinatura?<span class="text-2xl leading-none text-lime-600 transition group-open:rotate-45">+</span></summary><p class="mt-3 text-sm leading-relaxed text-zinc-600">Você escolhe o aparelho e o plano, envia seus dados e nossa equipe confirma a entrega. Você paga uma mensalidade fixa, com 5% de desconto no mensal ou 15% no anual.</p></details>
+<details class="group rounded-2xl border border-zinc-200 p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Posso trocar de aparelho?<span class="text-2xl leading-none text-lime-600 transition group-open:rotate-45">+</span></summary><p class="mt-3 text-sm leading-relaxed text-zinc-600">Sim. Combine a troca com a equipe pelo WhatsApp, sem multa de cancelamento.</p></details>
+<details class="group rounded-2xl border border-zinc-200 p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">Os aparelhos são novos?<span class="text-2xl leading-none text-lime-600 transition group-open:rotate-45">+</span></summary><p class="mt-3 text-sm leading-relaxed text-zinc-600">Os equipamentos são revisados antes de cada envio e continuam sendo propriedade da ALLÚ durante a assinatura.</p></details>
+</div></div></section>
+
+<section id="contato" class="bg-white pb-20 sm:pb-28"><div class="mx-auto max-w-7xl px-5 sm:px-8">
+<div class="flex flex-col items-start justify-between gap-8 rounded-[2rem] bg-lime p-8 sm:p-12 md:flex-row md:items-center">
+<div><h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Pronto para assinar?</h2><p class="mt-3 max-w-lg text-ink/75">Fale com a gente pelo WhatsApp e tire dúvidas em minutos.</p></div>
+<a href="https://wa.me/5511927680533" target="_blank" rel="noopener" class="shrink-0 rounded-full bg-ink px-7 py-4 text-sm font-bold text-white hover:bg-zinc-800">(11) 92768-0533</a>
+</div></div></section>
+</main>
+
+<footer class="bg-ink text-zinc-400"><div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3">
+<div><p class="font-display text-3xl font-extrabold text-white">all<span class="phone-u" aria-hidden="true"></span><span class="text-lime">.</span></p><p class="mt-3 text-sm">Tecnologia ao seu alcance.</p></div>
+<div class="text-sm leading-relaxed"><p class="font-semibold text-white">Aviso de uso</p><p class="mt-2">Os valores exibidos são de assinatura mensal e podem mudar. Os aparelhos são de propriedade da ALLÚ durante o contrato e devem ser usados conforme as condições combinadas na contratação.</p></div>
+<div class="text-sm"><p class="font-semibold text-white">Contato</p>
+<a href="https://wa.me/5511927680533" target="_blank" rel="noopener" class="mt-2 block text-lime hover:underline">WhatsApp (11) 92768-0533</a>
+<button type="button" data-open-admin class="mt-4 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white hover:border-white/50">Painel Admin</button>
+<p class="mt-6 text-xs text-zinc-500">© <span id="year"></span> ALLÚ. Todos os direitos reservados.</p></div>
+</div></footer>
+
+<!-- Produto -->
+<div id="modal-product" class="fixed inset-0 z-50 hidden items-end justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true">
+<div class="relative max-h-[92vh] w-full overflow-y-auto rounded-t-[2rem] bg-white shadow-lift sm:max-w-3xl sm:rounded-[2rem]">
+<button type="button" data-close class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-xl hover:bg-zinc-200" aria-label="Fechar">×</button>
+<div class="grid md:grid-cols-2">
+<div class="flex items-center justify-center bg-zinc-100 md:rounded-l-[2rem]"><img id="product-img" src="" alt="" class="aspect-square w-full object-cover"></div>
+<div class="p-6 sm:p-8">
+<p id="product-cat" class="text-xs font-semibold uppercase tracking-[.18em] text-zinc-500"></p>
+<h3 id="product-title" class="mt-2 font-display text-3xl font-extrabold tracking-tight"></h3>
+<p id="product-desc" class="mt-3 text-sm leading-relaxed text-zinc-600"></p>
+<ul id="product-specs" class="mt-5 space-y-2 text-sm"></ul>
+<fieldset class="mt-6"><legend class="mb-3 text-sm font-semibold">Escolha seu plano</legend>
+<div class="grid grid-cols-2 gap-3">
+<label class="cursor-pointer rounded-2xl border-2 border-zinc-200 p-4 has-[:checked]:border-ink has-[:checked]:bg-zinc-50"><input type="radio" name="detail-plan" value="mensal" class="sr-only" checked><span class="block text-sm font-bold">Mensal</span><span class="block text-xs text-zinc-500">5% OFF</span></label>
+<label class="cursor-pointer rounded-2xl border-2 border-zinc-200 p-4 has-[:checked]:border-ink has-[:checked]:bg-zinc-50"><input type="radio" name="detail-plan" value="anual" class="sr-only"><span class="block text-sm font-bold">Anual</span><span class="block text-xs text-zinc-500">15% OFF · melhor custo-benefício</span></label>
+</div></fieldset>
+<div class="mt-6 rounded-2xl bg-zinc-50 p-5"><p class="text-xs text-zinc-500">Valor mensal</p>
+<p id="detail-price" class="font-display text-3xl font-extrabold"></p>
+<p id="detail-price-note" class="mt-1 text-sm text-zinc-500"></p>
+<p id="detail-annual" class="mt-2 hidden text-sm font-semibold"></p></div>
+<button type="button" id="detail-cta" class="mt-6 w-full rounded-full bg-ink px-6 py-4 text-sm font-bold text-white hover:bg-zinc-800">Demonstrar interesse / Assinar agora</button>
+</div></div></div></div>
+
+<!-- Formulário -->
+<div id="modal-form" class="fixed inset-0 z-50 hidden items-start justify-center bg-ink/60 px-3 pb-3 pt-[4.5rem] backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true">
+<div class="relative flex max-h-[calc(100dvh-5.5rem)] w-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-lift sm:max-h-[90vh] sm:max-w-xl sm:rounded-[2rem]">
+<div class="flex items-start justify-between gap-4 px-6 pt-5 sm:px-8 sm:pt-8">
+<h3 class="font-display text-xl font-extrabold tracking-tight">Solicitar assinatura</h3>
+<button type="button" data-close class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xl hover:bg-zinc-200" aria-label="Fechar">×</button></div>
+<form id="order-form" class="flex min-h-0 flex-1 flex-col">
+<div class="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 pb-3 pt-4 sm:px-8">
+<div><label for="f-product" class="mb-1.5 block text-sm font-semibold">Aparelho</label>
+<select id="f-product" class="w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime"></select></div>
+<fieldset><legend class="mb-2 text-sm font-semibold">Plano</legend><div class="grid grid-cols-2 gap-3">
+<label class="cursor-pointer rounded-2xl border-2 border-zinc-200 p-3 has-[:checked]:border-ink has-[:checked]:bg-zinc-50"><input type="radio" name="plan" value="mensal" class="sr-only" checked><span class="block text-sm font-bold">Mensal</span><span class="block text-xs text-zinc-500">5% OFF</span></label>
+<label class="cursor-pointer rounded-2xl border-2 border-zinc-200 p-3 has-[:checked]:border-ink has-[:checked]:bg-zinc-50"><input type="radio" name="plan" value="anual" class="sr-only"><span class="block text-sm font-bold">Anual</span><span class="block text-xs text-zinc-500">15% OFF</span></label>
+</div></fieldset>
+<div class="rounded-2xl bg-zinc-50 px-4 py-3"><p id="form-summary" class="text-sm font-semibold"></p><p id="form-price" class="font-display text-lg font-extrabold"></p><p id="form-annual" class="hidden text-xs text-zinc-600"></p></div>
+<div><label for="f-name" class="mb-1.5 block text-sm font-semibold">Nome completo</label>
+<input id="f-name" type="text" autocomplete="name" required class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="Seu nome"></div>
+<div class="grid gap-4 sm:grid-cols-2">
+<div><label for="f-phone" class="mb-1.5 block text-sm font-semibold">Telefone / WhatsApp</label>
+<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" required class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="(11) 99999-9999"></div>
+<div><label for="f-email" class="mb-1.5 block text-sm font-semibold">E-mail</label>
+<input id="f-email" type="email" autocomplete="email" class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="voce@email.com"></div>
+</div>
+<div><label for="f-city" class="mb-1.5 block text-sm font-semibold">Cidade / UF</label>
+<input id="f-city" type="text" autocomplete="address-level2" class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="São Paulo / SP"></div>
+<div><label for="f-notes" class="mb-1.5 block text-sm font-semibold">Observações</label>
+<textarea id="f-notes" rows="3" class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="Algo que devemos saber?"></textarea></div>
+</div>
+<div class="border-t border-zinc-100 px-6 py-4 sm:px-8">
+<button type="submit" class="w-full rounded-full bg-lime px-6 py-4 text-sm font-bold text-ink hover:brightness-95">Enviar pelo WhatsApp</button>
+<p class="mt-2 text-center text-xs text-zinc-500">Ao enviar, você será redirecionado ao WhatsApp da ALLÚ.</p>
+</div></form></div></div>
+
+<!-- Admin local -->
+<div id="modal-admin" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+<div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] bg-white p-6 shadow-lift sm:p-8">
+<div class="flex items-start justify-between gap-4"><div><h3 class="font-display text-2xl font-extrabold">Painel Admin</h3>
+<p class="mt-1 text-sm text-zinc-500">Ajuste os preços base. As alterações ficam salvas neste navegador.</p></div>
+<button type="button" data-close class="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-xl hover:bg-zinc-200" aria-label="Fechar">×</button></div>
+<div id="admin-list" class="mt-6 space-y-3"></div>
+<div class="mt-6 flex flex-col gap-3 sm:flex-row">
+<button type="button" id="admin-save" class="flex-1 rounded-full bg-ink px-6 py-3.5 text-sm font-bold text-white hover:bg-zinc-800">Salvar preços</button>
+<button type="button" id="admin-reset" class="flex-1 rounded-full border border-zinc-300 px-6 py-3.5 text-sm font-bold hover:border-ink">Restaurar padrões</button>
+</div><p id="admin-msg" class="mt-3 hidden text-sm font-semibold text-lime-700"></p>
+</div></div>
+
+<script>
+const WHATSAPP='5511927680533';
+const DEFAULT_PRODUCTS=[
+{id:1,name:'iPhone Duo',cat:'iPhone',price:499,desc:'O destaque da ALLÚ: tela grande, câmera avançada e desempenho para o dia todo.',specs:['Tela Super Retina','Câmera dupla','5G','Face ID'],img:'https://images.unsplash.com/photo-1592750475338-74cb14b21085?auto=format&fit=crop&w=1000&q=80'},
+{id:2,name:'iPhone 16',cat:'iPhone',price:449,desc:'Potência e câmera de última geração para fotos, vídeos e jogos.',specs:['Chip A18','Câmera de 48 MP','USB-C','5G'],img:'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1000&q=80'},
+{id:3,name:'iPhone 15',cat:'iPhone',price:349,desc:'Equilíbrio perfeito entre desempenho, câmera e mensalidade.',specs:['Chip A16','Câmera de 48 MP','Dynamic Island','USB-C'],img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1000&q=80'},
+{id:4,name:'iPad Air',cat:'iPad',price:299,desc:'Leve e potente para estudar, trabalhar e desenhar.',specs:['Tela Liquid Retina','Chip M2','Compatível com Apple Pencil','Wi-Fi 6E'],img:'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1000&q=80'},
+{id:5,name:'iPad',cat:'iPad',price:199,desc:'Para aulas, streaming e o dia a dia, sem complicação.',specs:['Tela de 10,9"','Touch ID','USB-C','Câmera frontal horizontal'],img:'https://images.unsplash.com/photo-1587033411391-5d9e51cce126?auto=format&fit=crop&w=1000&q=80'},
+{id:6,name:'MacBook Air M3',cat:'MacBook',price:549,desc:'Fino, silencioso e rápido para trabalho e estudos.',specs:['Chip Apple M3','Tela Liquid Retina','Até 18h de bateria','1,24 kg'],img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=80'},
+{id:7,name:'MacBook Pro',cat:'MacBook',price:799,desc:'Desempenho profissional para edição, design e programação.',specs:['Chip Apple M3 Pro','Tela ProMotion 120Hz','Portas HDMI e SD','Bateria de longa duração'],img:'https://images.unsplash.com/photo-1611186871348-b1ce696b52c0?auto=format&fit=crop&w=1000&q=80'},
+{id:8,name:'PlayStation 5',cat:'Consoles',price:249,desc:'Jogos em 4K com carregamento ultrarrápido e controle DualSense.',specs:['SSD ultrarrápido','4K até 120 fps','Ray tracing','Controle DualSense'],img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1000&q=80'},
+{id:9,name:'Xbox Series X',cat:'Consoles',price:229,desc:'O Xbox mais potente, ideal para Game Pass e jogos em 4K.',specs:['4K até 120 fps','SSD de 1 TB','Quick Resume','Dolby Vision'],img:'https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=1000&q=80'},
+{id:10,name:'Nintendo Switch OLED',cat:'Consoles',price:179,desc:'Jogue em casa ou onde estiver, com tela OLED vibrante.',specs:['Tela OLED de 7"','Modo TV e portátil','64 GB internos','Joy-Con destacáveis'],img:'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=1000&q=80'}
+];
+let products=structuredClone(DEFAULT_PRODUCTS);
+try{const saved=JSON.parse(localStorage.getItem('allu-prices')||'{}');products.forEach(p=>{if(saved[p.id]>0)p.price=saved[p.id]});}catch(e){}
+let activeCat='Todos',current=null;
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2});
+const planPrice=(p,plan)=>p.price*(plan==='anual'?0.85:0.95);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+function renderFilters(){
+ const cats=['Todos',...new Set(products.map(p=>p.cat))];
+ $('#filters').innerHTML=cats.map(c=>`<button type="button" data-cat="${c}" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${c===activeCat?'bg-ink text-white':'bg-white text-zinc-600 hover:text-ink'}">${c}</button>`).join('');
+ $$('#filters [data-cat]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderFilters();renderCatalog();});
+}
+function renderCatalog(){
+ const list=products.filter(p=>activeCat==='Todos'||p.cat===activeCat);
+ $('#catalog-count').textContent=`${list.length} ${list.length===1?'modelo disponível':'modelos disponíveis'}`;
+ $('#catalog').innerHTML=list.map(p=>`
+ <article class="group overflow-hidden rounded-3xl bg-white shadow-soft">
+  <div class="aspect-square overflow-hidden bg-zinc-100"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"></div>
+  <div class="p-4 sm:p-5"><p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">${p.cat}</p>
+  <h3 class="mt-1 font-display text-base font-bold sm:text-lg">${p.name}</h3>
+  <p class="mt-2 text-xs text-zinc-500">a partir de</p>
+  <p class="font-display text-lg font-extrabold sm:text-xl">${money(planPrice(p,'anual'))}<span class="text-xs font-medium text-zinc-500">/mês no anual</span></p>
+  <button type="button" data-open-product="${p.id}" class="mt-4 w-full rounded-full bg-ink px-4 py-3 text-sm font-bold text-white hover:bg-zinc-800">Ver detalhes</button></div>
+ </article>`).join('');
+ bindProductButtons();
+ document.querySelector('[data-hero-price]').textContent=money(planPrice(products[0],'anual'));
+}
+function openModal(id){const m=$(id);m.classList.remove('hidden');m.classList.add('flex');document.body.classList.add('modal-open');}
+function closeModals(){$$('#modal-product,#modal-form,#modal-admin').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex')});document.body.classList.remove('modal-open');}
+function selectedPlan(name){return document.querySelector(`input[name="${name}"]:checked`).value;}
+function updateDetail(){
+ if(!current)return;const plan=selectedPlan('detail-plan'),v=planPrice(current,plan);
+ $('#detail-price').textContent=money(v)+'/mês';
+ $('#detail-price-note').textContent=plan==='anual'?'Plano anual com 15% OFF':'Plano mensal com 5% OFF';
+ const a=$('#detail-annual');
+ if(plan==='anual'){a.textContent=`Total de ${money(v*12)} em 12 meses`;a.classList.remove('hidden');}else a.classList.add('hidden');
+}
+function openProduct(id){
+ current=products.find(p=>p.id===Number(id));if(!current)return;
+ $('#product-cat').textContent=current.cat;$('#product-title').textContent=current.name;
+ $('#product-desc').textContent=current.desc;
+ const img=$('#product-img');img.src=current.img;img.alt=current.name;img.style.display='';
+ $('#product-specs').innerHTML=current.specs.map(s=>`<li class="flex gap-2"><span class="text-lime-600">✓</span>${s}</li>`).join('');
+ updateDetail();openModal('#modal-product');
+}
+function bindProductButtons(){$$('[data-open-product]').forEach(b=>b.onclick=()=>openProduct(b.dataset.openProduct));}
+function fillFormProducts(){$('#f-product').innerHTML=products.map(p=>`<option value="${p.id}">${p.name} — ${p.cat}</option>`).join('');}
+function updateForm(){
+ const p=products.find(x=>x.id===Number($('#f-product').value))||products[0];
+ const plan=selectedPlan('plan'),v=planPrice(p,plan);
+ $('#form-summary').textContent=`${p.name} · plano ${plan}`;
+ $('#form-price').textContent=`${money(v)}/mês`;
+ const a=$('#form-annual');
+ if(plan==='anual'){a.textContent=`Total de ${money(v*12)} em 12 meses`;a.classList.remove('hidden');}else a.classList.add('hidden');
+}
+function openForm(productId,plan){
+ fillFormProducts();
+ if(productId)$('#f-product').value=productId;
+ if(plan)document.querySelector(`input[name="plan"][value="${plan}"]`).checked=true;
+ updateForm();closeModals();openModal('#modal-form');
+}
+function renderAdmin(){
+ $('#admin-list').innerHTML=products.map(p=>`
+ <label class="flex items-center justify-between gap-4 rounded-2xl bg-zinc-50 px-4 py-3">
+ <span class="text-sm font-semibold">${p.name}</span>
+ <span class="flex items-center gap-2 text-sm text-zinc-500">R$
+ <input type="number" min="1" step="1" value="${p.price}" data-admin-price="${p.id}" class="w-24 rounded-lg border border-zinc-300 px-3 py-2 text-right text-base text-ink outline-none focus:border-ink"></span></label>`).join('');
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-close]'))closeModals();
+ if(e.target.closest('[data-open-admin]')){renderAdmin();openModal('#modal-admin');}
+ ['modal-product','modal-form','modal-admin'].forEach(id=>{if(e.target.id===id)closeModals();});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals();});
+$$('input[name="detail-plan"]').forEach(r=>r.onchange=updateDetail);
+$$('input[name="plan"]').forEach(r=>r.onchange=updateForm);
+$('#f-product').onchange=updateForm;
+$('#detail-cta').onclick=()=>openForm(current.id,selectedPlan('detail-plan'));
+$('#order-form').onsubmit=e=>{
+ e.preventDefault();
+ const p=products.find(x=>x.id===Number($('#f-product').value));
+ const plan=selectedPlan('plan'),v=planPrice(p,plan);
+ const lines=[`Olá, ALLÚ! Quero solicitar uma assinatura.`,'',
+ `Aparelho: ${p.name}`,`Plano: ${plan} (${plan==='anual'?'15% OFF':'5% OFF'})`,`Valor mensal: ${money(v)}`,
+ plan==='anual'?`Total em 12 meses: ${money(v*12)}`:null,'',
+ `Nome: ${$('#f-name').value.trim()}`,`Telefone: ${$('#f-phone').value.trim()}`,
+ $('#f-email').value.trim()?`E-mail: ${$('#f-email').value.trim()}`:null,
+ $('#f-city').value.trim()?`Cidade/UF: ${$('#f-city').value.trim()}`:null,
+ $('#f-notes').value.trim()?`Observações: ${$('#f-notes').value.trim()}`:null].filter(Boolean);
+ window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank');
+};
+$('#admin-save').onclick=()=>{
+ const saved={};
+ $$('[data-admin-price]').forEach(i=>{const v=Number(i.value);if(v>0){saved[i.dataset.adminPrice]=v;products.find(p=>p.id===Number(i.dataset.adminPrice)).price=v;}});
+ localStorage.setItem('allu-prices',JSON.stringify(saved));
+ renderCatalog();const m=$('#admin-msg');m.textContent='Preços salvos neste navegador.';m.classList.remove('hidden');
+};
+$('#admin-reset').onclick=()=>{
+ localStorage.removeItem('allu-prices');products=structuredClone(DEFAULT_PRODUCTS);
+ renderAdmin();renderCatalog();const m=$('#admin-msg');m.textContent='Preços restaurados.';m.classList.remove('hidden');
+};
+$('#year').textContent=new Date().getFullYear();
+renderFilters();renderCatalog();fillFormProducts();updateForm();
+</script>
+</body>
+</html>
