@@ -155,16 +155,16 @@ html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased}
 <div><label for="f-phone" class="mb-1.5 block text-sm font-semibold">Telefone / WhatsApp</label>
 <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" required class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="(11) 99999-9999"></div>
 <div><label for="f-email" class="mb-1.5 block text-sm font-semibold">E-mail</label>
-<input id="f-email" type="email" autocomplete="email" class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="voce@email.com"></div>
+<input id="f-email" type="email" autocomplete="email" required class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="voce@email.com"></div>
 </div>
 <div><label for="f-city" class="mb-1.5 block text-sm font-semibold">Cidade / UF</label>
-<input id="f-city" type="text" autocomplete="address-level2" class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="São Paulo / SP"></div>
+<input id="f-city" type="text" autocomplete="address-level2" required class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="São Paulo / SP"></div>
 <div><label for="f-notes" class="mb-1.5 block text-sm font-semibold">Observações</label>
 <textarea id="f-notes" rows="3" class="w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-base outline-none focus:border-ink focus:ring-2 focus:ring-lime" placeholder="Algo que devemos saber?"></textarea></div>
 </div>
 <div class="border-t border-zinc-100 px-6 py-4 sm:px-8">
-<button type="submit" class="w-full rounded-full bg-lime px-6 py-4 text-sm font-bold text-ink hover:brightness-95">Enviar pelo WhatsApp</button>
-<p class="mt-2 text-center text-xs text-zinc-500">Ao enviar, você será redirecionado ao WhatsApp da ALLÚ.</p>
+<button type="submit" id="form-submit" disabled class="w-full rounded-full bg-lime px-6 py-4 text-sm font-bold text-ink hover:brightness-95 disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-400">Enviar pelo WhatsApp</button>
+<p id="form-hint" class="mt-2 text-center text-xs text-zinc-500">Preencha todos os dados para finalizar pelo WhatsApp.</p>
 </div></form></div></div>
 
 <script>
@@ -239,8 +239,22 @@ $$('input[name="detail-plan"]').forEach(r=>r.onchange=updateDetail);
 $$('input[name="plan"]').forEach(r=>r.onchange=updateForm);
 $('#f-product').onchange=updateForm;
 $('#detail-cta').onclick=()=>openForm(current.id,selectedPlan('detail-plan'));
+function formCompleto(){
+ const nome=$('#f-name').value.trim().length>=3;
+ const fone=$('#f-phone').value.replace(/\D/g,'').length>=10;
+ const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#f-email').value.trim());
+ const cidade=$('#f-city').value.trim().length>=2;
+ return nome&&fone&&email&&cidade;
+}
+function validarForm(){
+ const ok=formCompleto();
+ $('#form-submit').disabled=!ok;
+ $('#form-hint').textContent=ok?'Tudo preenchido! Ao enviar, você será redirecionado ao WhatsApp da allú.':'Preencha todos os dados para finalizar pelo WhatsApp.';
+}
+['f-name','f-phone','f-email','f-city'].forEach(id=>$('#'+id).addEventListener('input',validarForm));
 $('#order-form').onsubmit=e=>{
  e.preventDefault();
+ if(!formCompleto()){validarForm();return;}
  const p=products.find(x=>x.id===Number($('#f-product').value));
  const plan=selectedPlan('plan'),v=planPrice(p,plan);
  const lines=[`Olá, ALLÚ! Quero solicitar uma assinatura.`,'',
@@ -253,7 +267,7 @@ $('#order-form').onsubmit=e=>{
  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank');
 };
 $('#year').textContent=new Date().getFullYear();
-renderFilters();renderCatalog();fillFormProducts();updateForm();
+renderFilters();renderCatalog();fillFormProducts();updateForm();validarForm();
 </script>
 </body>
 </html>
