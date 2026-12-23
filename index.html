@@ -59,7 +59,7 @@ html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased}
 <article class="group relative mx-auto max-w-md overflow-hidden rounded-[2rem] bg-gradient-to-b from-zinc-800 to-zinc-900 p-6 shadow-lift ring-1 ring-white/10 sm:p-8">
 <div class="flex items-center justify-between"><span class="rounded-full bg-lime px-3 py-1 text-xs font-bold text-ink">Destaque</span><span class="text-xs font-medium text-zinc-400">Assinatura mensal</span></div>
 <div class="relative mt-6 flex aspect-square items-center justify-center overflow-hidden rounded-3xl bg-zinc-800">
-<img src="https://images.unsplash.com/photo-1592750475338-74cb14b21085?auto=format&fit=crop&w=1200&q=80" alt="iPhone" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()">
+<img src="images/iphone-duo.webp" alt="iPhone" class="h-full w-full bg-white object-contain p-3 transition duration-500 group-hover:scale-105" onerror="this.remove()">
 </div>
 <div class="mt-4 flex items-end justify-between gap-4">
 <div><h2 class="font-display text-2xl font-bold">iPhone Duo</h2><p class="text-sm text-zinc-400">A partir de <span class="font-semibold text-lime" data-hero-price>R$ 0</span>/mês</p></div>
@@ -116,7 +116,7 @@ html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased}
 <div class="relative max-h-[92vh] w-full overflow-y-auto rounded-t-[2rem] bg-white shadow-lift sm:max-w-3xl sm:rounded-[2rem]">
 <button type="button" data-close class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-100 text-xl hover:bg-zinc-200" aria-label="Fechar">×</button>
 <div class="grid md:grid-cols-2">
-<div class="flex items-center justify-center bg-zinc-100 md:rounded-l-[2rem]"><img id="product-img" src="" alt="" class="aspect-square w-full object-cover"></div>
+<div class="flex items-center justify-center bg-zinc-100 md:rounded-l-[2rem]"><img id="product-img" src="" alt="" class="aspect-square w-full bg-white object-contain p-4"></div>
 <div class="p-6 sm:p-8">
 <p id="product-cat" class="text-xs font-semibold uppercase tracking-[.18em] text-zinc-500"></p>
 <h3 id="product-title" class="mt-2 font-display text-3xl font-extrabold tracking-tight"></h3>
@@ -169,18 +169,7 @@ html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased}
 
 <script>
 const WHATSAPP='5511927680533';
-const DEFAULT_PRODUCTS=[
-{id:1,name:'iPhone Duo',cat:'iPhone',price:499,desc:'O destaque da ALLÚ: tela grande, câmera avançada e desempenho para o dia todo.',specs:['Tela Super Retina','Câmera dupla','5G','Face ID'],img:'https://images.unsplash.com/photo-1592750475338-74cb14b21085?auto=format&fit=crop&w=1000&q=80'},
-{id:2,name:'iPhone 16',cat:'iPhone',price:449,desc:'Potência e câmera de última geração para fotos, vídeos e jogos.',specs:['Chip A18','Câmera de 48 MP','USB-C','5G'],img:'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1000&q=80'},
-{id:3,name:'iPhone 15',cat:'iPhone',price:349,desc:'Equilíbrio perfeito entre desempenho, câmera e mensalidade.',specs:['Chip A16','Câmera de 48 MP','Dynamic Island','USB-C'],img:'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=1000&q=80'},
-{id:4,name:'iPad Air',cat:'iPad',price:299,desc:'Leve e potente para estudar, trabalhar e desenhar.',specs:['Tela Liquid Retina','Chip M2','Compatível com Apple Pencil','Wi-Fi 6E'],img:'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1000&q=80'},
-{id:5,name:'iPad',cat:'iPad',price:199,desc:'Para aulas, streaming e o dia a dia, sem complicação.',specs:['Tela de 10,9"','Touch ID','USB-C','Câmera frontal horizontal'],img:'https://images.unsplash.com/photo-1587033411391-5d9e51cce126?auto=format&fit=crop&w=1000&q=80'},
-{id:6,name:'MacBook Air M3',cat:'MacBook',price:549,desc:'Fino, silencioso e rápido para trabalho e estudos.',specs:['Chip Apple M3','Tela Liquid Retina','Até 18h de bateria','1,24 kg'],img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=80'},
-{id:7,name:'MacBook Pro',cat:'MacBook',price:799,desc:'Desempenho profissional para edição, design e programação.',specs:['Chip Apple M3 Pro','Tela ProMotion 120Hz','Portas HDMI e SD','Bateria de longa duração'],img:'https://images.unsplash.com/photo-1611186871348-b1ce696b52c0?auto=format&fit=crop&w=1000&q=80'},
-{id:8,name:'PlayStation 5',cat:'Consoles',price:249,desc:'Jogos em 4K com carregamento ultrarrápido e controle DualSense.',specs:['SSD ultrarrápido','4K até 120 fps','Ray tracing','Controle DualSense'],img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1000&q=80'},
-{id:9,name:'Xbox Series X',cat:'Consoles',price:229,desc:'O Xbox mais potente, ideal para Game Pass e jogos em 4K.',specs:['4K até 120 fps','SSD de 1 TB','Quick Resume','Dolby Vision'],img:'https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=1000&q=80'},
-{id:10,name:'Nintendo Switch OLED',cat:'Consoles',price:179,desc:'Jogue em casa ou onde estiver, com tela OLED vibrante.',specs:['Tela OLED de 7"','Modo TV e portátil','64 GB internos','Joy-Con destacáveis'],img:'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=1000&q=80'}
-];
+const DEFAULT_PRODUCTS=[{"id": 1, "name": "iPhone Duo", "cat": "iPhone", "price": 499, "desc": "O destaque da ALLÚ: tela dobrável grande, câmera avançada e desempenho para o dia todo.", "specs": ["Tela dobrável", "Câmera dupla", "5G", "Face ID"], "img": "images/iphone-duo.webp"}, {"id": 2, "name": "iPhone 18 Pro Max", "cat": "iPhone", "price": 549, "desc": "O iPhone mais completo: tela máxima, câmeras profissionais e bateria para o dia todo.", "specs": ["Tela ProMotion", "Câmera tripla profissional", "5G", "Face ID"], "img": "images/iphone-18-pro-max.webp"}, {"id": 3, "name": "iPhone 18 Pro", "cat": "iPhone", "price": 499, "desc": "Desempenho profissional e câmeras avançadas em um tamanho equilibrado.", "specs": ["Tela ProMotion", "Câmera tripla", "5G", "Face ID"], "img": "images/iphone-18-pro.jpg"}, {"id": 4, "name": "iPhone 18", "cat": "iPhone", "price": 399, "desc": "Potência, câmera e tela de última geração para o seu dia a dia.", "specs": ["Câmera avançada", "5G", "Face ID", "USB-C"], "img": "images/iphone-18.jpg"}, {"id": 5, "name": "iPhone 17 Pro", "cat": "iPhone", "price": 449, "desc": "Câmeras profissionais e desempenho de sobra para fotos, vídeos e jogos.", "specs": ["Câmera tripla", "Tela ProMotion", "5G", "Face ID"], "img": "images/iphone-17-pro.jpg"}, {"id": 6, "name": "iPhone 17", "cat": "iPhone", "price": 349, "desc": "Equilíbrio perfeito entre desempenho, câmera e mensalidade.", "specs": ["Câmera dupla", "5G", "Face ID", "USB-C"], "img": "images/iphone-17.png"}, {"id": 7, "name": "iPhone 16", "cat": "iPhone", "price": 299, "desc": "Um iPhone completo por uma mensalidade que cabe no bolso.", "specs": ["Câmera dupla", "5G", "Face ID", "USB-C"], "img": "https://images.unsplash.com/photo-1592750475338-74cb14b21085?auto=format&fit=crop&w=1000&q=80"}, {"id": 8, "name": "iPad", "cat": "iPad", "price": 199, "desc": "Para aulas, trabalho, streaming e o dia a dia, sem complicação.", "specs": ["Tela Liquid Retina", "Touch ID", "USB-C", "Wi-Fi"], "img": "images/ipad.webp"}, {"id": 9, "name": "MacBook", "cat": "MacBook", "price": 549, "desc": "Fino, silencioso e rápido para trabalho, estudos e criação.", "specs": ["Chip Apple", "Tela Liquid Retina", "Bateria de longa duração", "Leve e portátil"], "img": "images/macbook.webp"}, {"id": 10, "name": "PlayStation 5", "cat": "Consoles", "price": 249, "desc": "Jogos em 4K com carregamento ultrarrápido e controle DualSense.", "specs": ["SSD ultrarrápido", "4K até 120 fps", "Ray tracing", "Controle DualSense"], "img": "images/playstation-5.webp"}];
 let products=structuredClone(DEFAULT_PRODUCTS);
 let activeCat='Todos',current=null;
 const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2});
@@ -197,7 +186,7 @@ function renderCatalog(){
  $('#catalog-count').textContent=`${list.length} ${list.length===1?'modelo disponível':'modelos disponíveis'}`;
  $('#catalog').innerHTML=list.map(p=>`
  <article class="group overflow-hidden rounded-3xl bg-white shadow-soft">
-  <div class="aspect-square overflow-hidden bg-zinc-100"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"></div>
+  <div class="aspect-square overflow-hidden bg-zinc-100"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()" class="h-full w-full bg-white object-contain p-3 transition duration-500 group-hover:scale-105"></div>
   <div class="p-4 sm:p-5"><p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">${p.cat}</p>
   <h3 class="mt-1 font-display text-base font-bold sm:text-lg">${p.name}</h3>
   <p class="mt-2 text-xs text-zinc-500">a partir de</p>
